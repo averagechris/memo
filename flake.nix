@@ -57,7 +57,7 @@
       '';
     ciSort = system:
       mkToolApp system "ci-sort" [(pkgsFor system).cargo (pkgsFor system).cargo-sort] ''
-        cargo sort --workspace --check
+        cargo sort --check
       '';
     staticChecks = system:
       mkToolApp system "static-checks" [
