@@ -709,7 +709,7 @@ fn append_note(selection: &Selection, executable: &Path, text: &str) -> Result<N
     if id > 9_999_999_999 {
         bail!("note ID exceeds the version-1 ten-digit limit")
     }
-    let prefix = format!("N {id:010} {} ", chrono::Local::now().format("%Y-%m-%d"));
+    let prefix = format!("N {id:010} {} ", jiff::ZonedDateTime::now().date());
     file.seek(SeekFrom::End(0))?;
     file.write_all(&record(&prefix, text)?)?;
     file.sync_all()?;
@@ -783,7 +783,7 @@ fn parse_note(slot: &[u8; RECORD_BYTES as usize], expected: u64) -> Result<Strin
 }
 
 fn valid_date(date: &str) -> bool {
-    chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d").is_ok()
+    date.parse::<jiff::civil::Date>().is_ok()
 }
 
 fn note_count(selection: &Selection) -> Result<u64> {
@@ -989,10 +989,7 @@ fn nap(
             count * span + span - 1
         )
     }
-    let prefix = format!(
-        "S {lo:010}-{hi:010} {} ",
-        chrono::Local::now().format("%Y-%m-%d")
-    );
+    let prefix = format!("S {lo:010}-{hi:010} {} ", jiff::ZonedDateTime::now().date());
     file.seek(SeekFrom::End(0))?;
     file.write_all(&record(&prefix, summary)?)?;
     file.sync_all()?;
