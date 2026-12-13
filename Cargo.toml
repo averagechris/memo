@@ -22,8 +22,8 @@ fs2 = "0.4"
 jiff = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
-toml = "0.9"
+sha2 = "0.11"
+toml = "1.2"
 
 [dev-dependencies]
 tempfile = "3"
