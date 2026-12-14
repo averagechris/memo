@@ -403,9 +403,12 @@ fn generated_commands_pin_executable_and_data_root() {
     fs::create_dir_all(&cwd).unwrap();
     fs::create_dir_all(&other_cwd).unwrap();
 
-    let binary = fixture.path().join("bin dir/it's/memo");
+    // A concurrent child can inherit a copy's writable fd and block exec on Linux.
+    let built = Path::new(env!("CARGO_BIN_EXE_memo"));
+    let bin_dir = TempDir::new_in(built.parent().unwrap()).unwrap();
+    let binary = bin_dir.path().join("bin dir/it's/memo");
     fs::create_dir_all(binary.parent().unwrap()).unwrap();
-    fs::copy(env!("CARGO_BIN_EXE_memo"), &binary).unwrap();
+    fs::hard_link(built, &binary).unwrap();
 
     stdout(memo_binary_override(
         &binary,
