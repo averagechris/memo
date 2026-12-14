@@ -16,7 +16,7 @@ Use `jj` for version-control actions in this repository.
 - Nix formatting uses wrapped `alejandra -q`; run `nix fmt` or `nix fmt -- --check .`.
 - Prefer local checks: `nix run .#static-checks` (fmt + clippy), `nix run .#ci-test`, `nix run .#ci-machete`, `nix run .#ci-sort`, `nix run .#ci-deny`, `nix run .#ci-audit`.
 - Before handoff, run `jj lint`, `cargo test -q`, and the smallest relevant local
-  Nix checks below. The GitHub workflow does not package the Nix derivation.
+  Nix checks below. The Build and test workflow builds the Nix package on PRs.
 
 ## sccache
 
@@ -27,8 +27,7 @@ server.
 
 ## Release workflow
 
-No release automation or publication process is currently defined. The GitHub
-workflow only runs repository checks. Do not tag or publish a release without an
+No release automation or publication process is currently defined. GitHub checks PRs and proposes dependency updates. Do not tag or publish a release without an
 approved process.
 
 ## Issue tracking
